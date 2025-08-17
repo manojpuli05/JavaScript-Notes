@@ -1,0 +1,80 @@
+i.Class: It is a blueprint or template for creating objects with shared properties (data) and methods (behaviors).
+*Features:
+1. Constructor method: Only one per class used for initialization.
+2. Method-Function defined inside the class.
+3. Inheritance-One class can extend another
+Syntax: //Define a class (blueprint/template)
+        class car {
+          constructor(brand, model, year) {
+             this.brand = brand;  \\property of data
+             this.model = model;  \\property
+             this.year = year;  \\property
+          }
+       //Method
+         displayInfo() {
+            console.log(`Car: ${this.brand} ${this.model} (${this.year})`);
+           }
+         }
+      //Creating objects (instance) from the class
+      const car1 = new Car("Tesla", "Model S", 2023);
+      const car2 = new Car("Toyota", "Corolla", 2021);
+      //Using the shared method
+      car1.displayInfo();
+      car2.displayInfo();
+
+ii. Class Methods: It is a function inside that class that belongs to the class instances (objects created from the class).
+Syntax: class person {
+          constructor(name, age) {
+               this. name = name;
+               this. age  = age;
+              }
+             //class method
+              greet() {
+                return `Hi, my name is ${this.name} and I am ${this.age} years old.`;
+             }
+            }
+            //Creating objects
+            const person1 = new Person("Manoj", 25);
+            const person2 = new Person("Ravi", 30);
+    
+            console.log(person1.greet());
+            console.log(person2.greet());
+
+iii. Inheritance: It is a mechanism that allows a class (child) to use the properties and methods of another class(parent).
+Syntax: // Parent class
+        class Animal {
+           constructor(name) {
+              this.name = name;
+           }
+        speak() {
+           console.log(`${this.name} makes a sound`);
+         }
+       }
+      // Child class inheriting from Animal
+      class Dog extends Animal {
+        constructor(name, breed) {
+            super(name); // calls parent constructor
+            this.breed = breed;
+        }
+       // Overriding parent method
+      speak() {
+         console.log(`${this.name} barks`);
+        }
+      }
+    // Using inheritance
+    const dog1 = new Dog("Tommy", "Labrador");
+    dog1.speak(); 
+
+iv. Strict method: It is a method defined with the static keyword that belongs to the class itself, not its instance, and is called directly using the class name.\
+Syntax: class Calculator {
+        static square(n) {
+            return n * n;
+          }
+         }
+         console.log(Calculator.square(5));
+
+v. Strict: It is a directive in JavaScript that enforces stricter rules to catch errors and avoid unsafe coding practices.
+Syntax: \\use strict
+         x = 10;
+         let y = 20;
+         console.log(y);
